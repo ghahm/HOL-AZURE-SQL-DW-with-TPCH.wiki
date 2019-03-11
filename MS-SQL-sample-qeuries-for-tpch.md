@@ -17,7 +17,7 @@ FROM
     lineitem
 WHERE
 
-    l_shipdate <= date '1998-12-01' - interval '90' day
+    l_shipdate BETWEEN '1998-10-01' and '1998-12-31'
 GROUP BY
 
     l_returnflag,
@@ -30,6 +30,7 @@ ORDER BY
 ## Query 3
 SELECT
 
+    TOP 20
     l_orderkey,
     sum(l_extendedprice * (1 - l_discount)) as revenue,
     o_orderdate,
@@ -44,8 +45,8 @@ WHERE
     c_mktsegment = 'BUILDING'
     AND c_custkey = o_custkey
     AND l_orderkey = o_orderkey
-    AND o_orderdate < date '1995-03-15'
-    AND l_shipdate > date '1995-03-15'
+    AND o_orderdate < '1995-03-15'
+    AND l_shipdate > '1995-03-15'
 GROUP BY
 
     l_orderkey,
@@ -55,7 +56,7 @@ ORDER BY
 
     revenue desc,
     o_orderdate
-LIMIT 20;
+;
 
 ## Query 5
 SELECT
