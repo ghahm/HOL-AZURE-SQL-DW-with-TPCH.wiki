@@ -1,5 +1,5 @@
-TPC-H Queries
-Query 1
+# TPC-H Queries
+## Query 1
 SELECT
     l_returnflag,
     l_linestatus,
@@ -22,7 +22,7 @@ ORDER BY
     l_returnflag,
     l_linestatus;
 
-Query 3
+## Query 3
 SELECT
     l_orderkey,
     sum(l_extendedprice * (1 - l_discount)) as revenue,
@@ -47,7 +47,7 @@ ORDER BY
     o_orderdate
 LIMIT 20;
 
-Query 5
+## Query 5
 SELECT
     n_name,
     sum(l_extendedprice * (1 - l_discount)) as revenue
@@ -73,7 +73,7 @@ GROUP BY
 ORDER BY
     revenue desc;
 
-Query 6
+## Query 6
 SELECT
     sum(l_extendedprice * l_discount) as revenue
 FROM
@@ -84,7 +84,7 @@ WHERE
     AND l_discount between 0.06 - 0.01 AND 0.06 + 0.01
     AND l_quantity < 24;
 
-Query 10
+## Query 10
 SELECT
     c_custkey,
     c_name,
@@ -118,7 +118,7 @@ ORDER BY
     revenue desc
 LIMIT 20;
 
-Query 12
+## Query 12
 SELECT
     l_shipmode,
     sum(case
@@ -148,7 +148,7 @@ GROUP BY
 ORDER BY
     l_shipmode;
 
-Query 14
+## Query 14
 SELECT
     100.00 * sum(case
         when p_type like 'PROMO%'
@@ -163,7 +163,7 @@ WHERE
     AND l_shipdate >= date '1995-09-01'
     AND l_shipdate < date '1995-09-01' + interval '1' month;
 
-Query 19
+## Query 19
 SELECT
     sum(l_extendedprice* (1 - l_discount)) as revenue
 FROM
