@@ -1,6 +1,7 @@
 # TPC-H Queries
 ## Query 1
 SELECT
+
     l_returnflag,
     l_linestatus,
     sum(l_quantity) as sum_qty,
@@ -12,46 +13,57 @@ SELECT
     avg(l_discount) as avg_disc,
     count(*) as count_order
 FROM
+
     lineitem
 WHERE
+
     l_shipdate <= date '1998-12-01' - interval '90' day
 GROUP BY
+
     l_returnflag,
     l_linestatus
 ORDER BY
+
     l_returnflag,
     l_linestatus;
 
 ## Query 3
 SELECT
+
     l_orderkey,
     sum(l_extendedprice * (1 - l_discount)) as revenue,
     o_orderdate,
     o_shippriority
 FROM
+
     customer,
     orders,
     lineitem
 WHERE
+
     c_mktsegment = 'BUILDING'
     AND c_custkey = o_custkey
     AND l_orderkey = o_orderkey
     AND o_orderdate < date '1995-03-15'
     AND l_shipdate > date '1995-03-15'
 GROUP BY
+
     l_orderkey,
     o_orderdate,
     o_shippriority
 ORDER BY
+
     revenue desc,
     o_orderdate
 LIMIT 20;
 
 ## Query 5
 SELECT
+
     n_name,
     sum(l_extendedprice * (1 - l_discount)) as revenue
 FROM
+
     customer,
     orders,
     lineitem,
@@ -59,6 +71,7 @@ FROM
     nation,
     region
 WHERE
+
     c_custkey = o_custkey
     AND l_orderkey = o_orderkey
     AND l_suppkey = s_suppkey
@@ -69,16 +82,21 @@ WHERE
     AND o_orderdate >= date '1994-01-01'
     AND o_orderdate < date '1994-01-01' + interval '1' year
 GROUP BY
+
     n_name
 ORDER BY
+
     revenue desc;
 
 ## Query 6
 SELECT
+
     sum(l_extendedprice * l_discount) as revenue
 FROM
+
     lineitem
 WHERE
+
     l_shipdate >= date '1994-01-01'
     AND l_shipdate < date '1994-01-01' + interval '1' year
     AND l_discount between 0.06 - 0.01 AND 0.06 + 0.01
@@ -86,6 +104,7 @@ WHERE
 
 ## Query 10
 SELECT
+
     c_custkey,
     c_name,
     sum(l_extendedprice * (1 - l_discount)) as revenue,
@@ -95,11 +114,13 @@ SELECT
     c_phone,
     c_comment
 FROM
+
     customer,
     orders,
     lineitem,
     nation
 WHERE
+
     c_custkey = o_custkey
     AND l_orderkey = o_orderkey
     AND o_orderdate >= date '1993-10-01'
@@ -107,6 +128,7 @@ WHERE
     AND l_returnflag = 'R'
     AND c_nationkey = n_nationkey
 GROUP BY
+
     c_custkey,
     c_name,
     c_acctbal,
@@ -115,11 +137,13 @@ GROUP BY
     c_address,
     c_comment
 ORDER BY
+
     revenue desc
 LIMIT 20;
 
 ## Query 12
 SELECT
+
     l_shipmode,
     sum(case
         when o_orderpriority = '1-URGENT'
@@ -134,9 +158,11 @@ SELECT
         else 0
     end) AS low_line_count
 FROM
+
     orders,
     lineitem
 WHERE
+
     o_orderkey = l_orderkey
     AND l_shipmode in ('MAIL', 'SHIP')
     AND l_commitdate < l_receiptdate
@@ -144,32 +170,40 @@ WHERE
     AND l_receiptdate >= date '1994-01-01'
     AND l_receiptdate < date '1994-01-01' + interval '1' year
 GROUP BY
+
     l_shipmode
 ORDER BY
+
     l_shipmode;
 
 ## Query 14
 SELECT
+
     100.00 * sum(case
         when p_type like 'PROMO%'
             then l_extendedprice * (1 - l_discount)
         else 0
     end) / sum(l_extendedprice * (1 - l_discount)) as promo_revenue
 FROM
+
     lineitem,
     part
 WHERE
+
     l_partkey = p_partkey
     AND l_shipdate >= date '1995-09-01'
     AND l_shipdate < date '1995-09-01' + interval '1' month;
 
 ## Query 19
 SELECT
+
     sum(l_extendedprice* (1 - l_discount)) as revenue
 FROM
+
     lineitem,
     part
 WHERE
+
     (
         p_partkey = l_partkey
         AND p_brand = 'Brand#12'
