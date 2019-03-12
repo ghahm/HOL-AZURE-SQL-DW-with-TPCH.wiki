@@ -55,8 +55,7 @@ GROUP BY
 ORDER BY
 
     revenue desc,
-    o_orderdate
-;
+    o_orderdate;
 
 ## Query 5
 SELECT
