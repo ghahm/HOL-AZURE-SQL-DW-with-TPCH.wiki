@@ -120,94 +120,83 @@ LIMIT 20;
 
 ## Query 12
 SELECT
-
-    l_shipmode,
-    sum(case
-        when o_orderpriority = '1-URGENT'
-            OR o_orderpriority = '2-HIGH'
-            then 1
-        else 0
-    end) as high_line_count,
-    sum(case
-        when o_orderpriority <> '1-URGENT'
-            AND o_orderpriority <> '2-HIGH'
-            then 1
-        else 0
-    end) AS low_line_count
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_shipmode,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(case
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when o_orderpriority = '1-URGENT'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR o_orderpriority = '2-HIGH'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;then 1
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else 0
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end) as high_line_count,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(case
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when o_orderpriority <> '1-URGENT'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND o_orderpriority <> '2-HIGH'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;then 1
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else 0
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end) AS low_line_count
 FROM
-
-    orders,
-    lineitem
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;orders,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineitem
 WHERE
-
-    o_orderkey = l_orderkey
-    AND l_shipmode in ('MAIL', 'SHIP')
-    AND l_commitdate < l_receiptdate
-    AND l_shipdate < l_commitdate
-    AND l_receiptdate >= date '1994-01-01'
-    AND l_receiptdate < date '1994-01-01' + interval '1' year
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o_orderkey = l_orderkey
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipmode in ('MAIL', 'SHIP')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_commitdate < l_receiptdate
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipdate < l_commitdate
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_receiptdate >= date '1994-01-01'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_receiptdate < date '1994-01-01' + interval '1' year
 GROUP BY
-
-    l_shipmode
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_shipmode
 ORDER BY
-
-    l_shipmode;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_shipmode;
 
 ## Query 14
 SELECT
-
-    100.00 * sum(case
-        when p_type like 'PROMO%'
-            then l_extendedprice * (1 - l_discount)
-        else 0
-    end) / sum(l_extendedprice * (1 - l_discount)) as promo_revenue
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;100.00 * sum(case
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when p_type like 'PROMO%'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;then l_extendedprice * (1 - l_discount)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else 0
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end) / sum(l_extendedprice * (1 - l_discount)) as promo_revenue
 FROM
-
-    lineitem,
-    part
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineitem,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;part
 WHERE
-
-    l_partkey = p_partkey
-    AND l_shipdate >= date '1995-09-01'
-    AND l_shipdate < date '1995-09-01' + interval '1' month;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_partkey = p_partkey
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipdate >= date '1995-09-01'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipdate < date '1995-09-01' + interval '1' month;
 
 ## Query 19
 SELECT
-
-    sum(l_extendedprice* (1 - l_discount)) as revenue
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(l_extendedprice* (1 - l_discount)) as revenue
 FROM
-
-    lineitem,
-    part
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineitem,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;part
 WHERE
-
-    (
-        p_partkey = l_partkey
-        AND p_brand = 'Brand#12'
-        AND p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
-        AND l_quantity >= 1 AND l_quantity <= 1 + 10
-        AND p_size between 1 AND 5
-        AND l_shipmode in ('AIR', 'AIR REG')
-        AND l_shipinstruct = 'DELIVER IN PERSON'
-    )
-    OR
-    (
-        p_partkey = l_partkey
-        AND p_brand = 'Brand#23'
-        AND p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
-        AND l_quantity >= 10 AND l_quantity <= 10 + 10
-        AND p_size between 1 AND 10
-        AND l_shipmode in ('AIR', 'AIR REG')
-        AND l_shipinstruct = 'DELIVER IN PERSON'
-    )
-    OR
-    (
-        p_partkey = l_partkey
-        AND p_brand = 'Brand#34'
-        AND p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
-        AND l_quantity >= 20 AND l_quantity <= 20 + 10
-        AND p_size between 1 AND 15
-        AND l_shipmode in ('AIR', 'AIR REG')
-        AND l_shipinstruct = 'DELIVER IN PERSON'
-    );
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p_partkey = l_partkey
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_brand = 'Brand#12'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_quantity >= 1 AND l_quantity <= 1 + 10
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_size between 1 AND 5
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipmode in ('AIR', 'AIR REG')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipinstruct = 'DELIVER IN PERSON'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p_partkey = l_partkey
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_brand = 'Brand#23'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_quantity >= 10 AND l_quantity <= 10 + 10
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_size between 1 AND 10
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipmode in ('AIR', 'AIR REG')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipinstruct = 'DELIVER IN PERSON'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p_partkey = l_partkey
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_brand = 'Brand#34'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_quantity >= 20 AND l_quantity <= 20 + 10
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND p_size between 1 AND 15
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipmode in ('AIR', 'AIR REG')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipinstruct = 'DELIVER IN PERSON'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
 
