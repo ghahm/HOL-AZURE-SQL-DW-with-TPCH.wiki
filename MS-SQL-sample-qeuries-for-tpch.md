@@ -1,7 +1,7 @@
 # TPC-H Queries
 ## Query 1
-SELECT
-    l_returnflag,
+SELECT <br>
+l_returnflag,
     l_linestatus,
     sum(l_quantity) as sum_qty,
     sum(l_extendedprice) as sum_base_price,
