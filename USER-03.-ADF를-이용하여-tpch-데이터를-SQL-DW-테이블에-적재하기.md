@@ -1,1 +1,1 @@
-ㄴㅇㄴㅁ
+# Azure Data Factory를 이용하여 tpch 데이터를 SQL DW 테이블에 적재
