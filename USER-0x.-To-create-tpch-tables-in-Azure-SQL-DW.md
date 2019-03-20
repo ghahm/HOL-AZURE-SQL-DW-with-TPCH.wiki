@@ -1,3 +1,12 @@
+# TPC-H 데이터 스키마 및 관련 자료
+
+### 1. 스키마 구조
+![](https://www.student.cs.uwaterloo.ca/~cs348/F14/TPC-H_Schema.png)
+
+### 2. TPC-H Specification 정보
+* [TPC-H Specification](http://www.tpc.org/TPC_Documents_Current_Versions/pdf/TPC-H_v2.17.1.pdf)
+
+# Azure SQL DW에 TPC-H 테이블 생성하기
 ### (1) nation
 CREATE TABLE nation  ( n_nationkey  INTEGER NOT NULL,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n_name       CHAR(25) NOT NULL,
