@@ -1,3 +1,7 @@
+# [강사용] 수강생들의 Blob 계정에 데이터 복사하기
+### (이후 단계에서 Azure Data Factory를 이용하여 Azure SQL DW에 TCPH 데이터를 로딩하기 위하여)
+
+
 \# if necessary, change your own resource name <br>
 Connect-AzAccount
 
