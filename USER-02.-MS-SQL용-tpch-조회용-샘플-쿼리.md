@@ -22,7 +22,7 @@ SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_returnflag,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_linestatus;
 
-## Query 3
+## Query 2
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TOP 20
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_orderkey,
@@ -47,7 +47,7 @@ SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;revenue desc,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o_orderdate;
 
-## Query 5
+## Query 3
 <br>SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n_name,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(l_extendedprice * (1 - l_discount)) as revenue
@@ -73,7 +73,7 @@ SELECT
 <br>ORDER BY
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;revenue desc;
 
-## Query 6
+## Query 4
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(l_extendedprice * l_discount) as revenue
 <br>FROM
@@ -84,7 +84,7 @@ SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_discount between 0.06 - 0.01 AND 0.06 + 0.01
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_quantity < 24;
 
-## Query 10
+## Query 5
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c_custkey,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c_name,
@@ -118,7 +118,7 @@ SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;revenue desc
 <br>LIMIT 20;
 
-## Query 12
+## Query 6
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_shipmode,
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(case
@@ -148,7 +148,7 @@ SELECT
 <br>ORDER BY
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l_shipmode;
 
-## Query 14
+## Query 7
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;100.00 * sum(case
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when p_type like 'PROMO%'
@@ -163,7 +163,7 @@ SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipdate >= date '1995-09-01'
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND l_shipdate < date '1995-09-01' + interval '1' month;
 
-## Query 19
+## Query 8
 SELECT
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum(l_extendedprice* (1 - l_discount)) as revenue
 <br>FROM
