@@ -6,6 +6,8 @@
 ### 2. TPC-H Specification 정보
 * [TPC-H Specification](http://www.tpc.org/TPC_Documents_Current_Versions/pdf/TPC-H_v2.17.1.pdf)
 
+### 3. [Azure Portal에서 Azure SQL 데이터 웨어하우스 생성 및 쿼리](https://docs.microsoft.com/ko-kr/azure/sql-data-warehouse/create-data-warehouse-portal)
+
 # Azure SQL DW에 TPC-H 테이블 생성하기
 ### (1) nation
 CREATE TABLE nation  ( n_nationkey  INTEGER NOT NULL,
