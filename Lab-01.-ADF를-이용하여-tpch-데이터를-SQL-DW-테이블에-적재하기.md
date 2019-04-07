@@ -10,5 +10,3 @@
 2. Datasets에서 Source Dataset인 Blob의 각 파일(총 8개 파일)을 Datasets로 설정하기
 3. Datasets에서 Destination Dataset인 SQL DW의 각 테이블(8개 테이블)을 Datasets로 설정하기
 4. Pipelines서 8개의 Copy Pipeline 및 Activity를 설정하고 실행하여 복사
-
-**_(추가) SQL DW 성능을 고려하여 Polybase 적용 테스트 (10G 짜리로??)_**
